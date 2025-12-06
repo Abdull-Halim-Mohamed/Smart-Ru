@@ -1,0 +1,571 @@
+/* ========= Reset & Base ========= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #020617;
+    --bg-alt: #020617;
+    --surface-color: #020617;
+    --surface-elevated: #020617;
+    --surface-soft: #020617;
+    --border-subtle: rgba(148, 163, 184, 0.35);
+
+    --text-color: #e5e7eb;
+    --text-muted: #9ca3af;
+    --accent-color: #4f46e5;
+    --accent-soft: rgba(79, 70, 229, 0.12);
+    --danger-color: #ef4444;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --radius-xl: 999px;
+
+    --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.65);
+    --transition-fast: 0.18s ease;
+    --transition-med: 0.25s ease;
+
+    --sidebar-width: 72px;
+    --sidebar-expanded: 260px;
+}
+
+body.light-theme {
+    --bg-color: #f3f4f6;
+    --bg-alt: #ffffff;
+    --surface-color: #ffffff;
+    --surface-elevated: #ffffff;
+    --surface-soft: #f3f4f6;
+
+    --text-color: #111827;
+    --text-muted: #6b7280;
+    --border-subtle: rgba(148, 163, 184, 0.35);
+
+    --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #0b1120 0, #020617 45%, #020617 100%);
+    color: var(--text-color);
+    overflow-y: auto;
+}
+
+/* ========= Sidebar Toggle Button (mobile) ========= */
+
+.sidebar-toggle {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 101;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.9));
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.65);
+    cursor: pointer;
+    font-size: 22px;
+    color: var(--text-color);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.sidebar-toggle:hover {
+    transform: translateY(-1px) scale(1.02);
+    border-color: rgba(129, 140, 248, 0.8);
+    box-shadow: 0 16px 45px rgba(15, 23, 42, 0.8);
+}
+
+/* ========= Sidebar ========= */
+
+.sidebar {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    background: linear-gradient(160deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+    border-right: 1px solid rgba(15, 23, 42, 0.9);
+    box-shadow: 18px 0 45px rgba(15, 23, 42, 0.9);
+    padding: 18px 10px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    transition: width var(--transition-med), transform var(--transition-med), left var(--transition-med);
+}
+
+.sidebar-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 11px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.sidebar-item .material-symbols-rounded {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.sidebar-item .label {
+    opacity: 0;
+    max-width: 0;
+    transform: translateX(-4px);
+    transition: opacity var(--transition-fast), max-width var(--transition-fast), transform var(--transition-fast);
+    font-size: 14px;
+}
+
+/* توسيع الشريط الجانبي على الهوفر / عند فتحه */
+.sidebar:hover,
+.sidebar.open {
+    width: var(--sidebar-expanded);
+}
+
+.sidebar:hover .sidebar-item .label,
+.sidebar.open .sidebar-item .label {
+    opacity: 1;
+    max-width: 200px;
+    transform: translateX(0);
+}
+
+.sidebar-item:hover {
+    background: rgba(30, 64, 175, 0.16);
+    color: #e5e7eb;
+    border-color: rgba(129, 140, 248, 0.65);
+    transform: translateX(2px);
+    box-shadow: 0 10px 30px rgba(30, 64, 175, 0.55);
+}
+
+/* ========= Main container ========= */
+
+.container {
+    max-width: 960px;
+    margin-inline: auto;
+    padding: 28px 16px 120px;
+    margin-left: calc(var(--sidebar-width) + 24px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========= Header ========= */
+
+.app-header {
+    margin-top: 18px;
+    margin-bottom: 22px;
+}
+
+.app-brand {
+    font-size: 13px;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.heading {
+    font-size: 30px;
+    line-height: 1.2;
+    margin-bottom: 6px;
+}
+
+.sub-heading {
+    font-size: 15px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* ========= Suggestions ========= */
+
+.suggestions {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.suggestions-item {
+    position: relative;
+    padding: 14px 14px 16px;
+    border-radius: var(--radius-lg);
+    background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.95));
+    border: 1px solid rgba(55, 65, 81, 0.8);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.7);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform var(--transition-med), box-shadow var(--transition-med), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.suggestions-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 120% -20%, rgba(129, 140, 248, 0.4), transparent 45%);
+    opacity: 0;
+    transition: opacity var(--transition-med);
+}
+
+.suggestions-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(129, 140, 248, 0.85);
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.9);
+}
+
+.suggestions-item:hover::after {
+    opacity: 1;
+}
+
+.suggestions-item .item-heading {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.suggestions-item .text {
+    font-size: 13px;
+    color: var(--text-muted);
+    max-width: 90%;
+}
+
+.suggestions-item .material-symbols-rounded {
+    position: absolute;
+    right: 11px;
+    bottom: 10px;
+    font-size: 22px;
+    opacity: 0.6;
+}
+
+/* ========= Chats container ========= */
+
+.chats-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 120px; /* مساحة لشريط الإدخال الثابت */
+}
+
+.chat {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: var(--radius-md);
+    max-width: 100%;
+}
+
+.chat.outgoing {
+    justify-content: flex-end;
+}
+
+.chat.outgoing .message-bubble {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #f9fafb;
+    border-radius: 18px 18px 4px 18px;
+    box-shadow: 0 18px 40px rgba(79, 70, 229, 0.6);
+}
+
+.chat.incoming .message-bubble {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 18px 18px 18px 4px;
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.9);
+}
+
+.message-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 0 0, #4f46e5, #1d1d3a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    color: #e5e7eb;
+    margin-top: 3px;
+}
+
+.message-bubble {
+    padding: 10px 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    position: relative;
+}
+
+.message-text {
+    white-space: pre-wrap;
+}
+
+/* حالة التحميل (الرد جاري) */
+.chat.loading .message-bubble::after {
+    content: "Thinking...";
+    display: inline-block;
+    margin-left: 4px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ========= Prompt container ========= */
+
+.prompt-container {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 16px;
+    width: min(960px, 100% - 32px);
+    z-index: 90;
+}
+
+.prompt-wrapper {
+    border-radius: 24px;
+    background: radial-gradient(circle at top left, rgba(30, 64, 175, 0.4), rgba(15, 23, 42, 0.97));
+    border: 1px solid rgba(31, 41, 55, 0.9);
+    box-shadow: var(--shadow-soft);
+    padding: 10px 12px 8px;
+}
+
+.prompt-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.prompt-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 14px;
+    padding: 8px 4px;
+}
+
+.prompt-input::placeholder {
+    color: var(--text-muted);
+}
+
+.prompt-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ========= File upload wrapper ========= */
+
+.file-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(55, 65, 81, 0.9);
+}
+
+.file-preview {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    object-fit: cover;
+    display: none; /* تُعرض عند وجود ملف */
+}
+
+/* الحالة عند وجود ملف (يمكن ضبطها من JS بإضافة كلاس has-file) */
+.file-upload-wrapper.has-file .file-preview {
+    display: block;
+}
+
+.file-upload-wrapper.has-file #add-file-btn {
+    display: none;
+}
+
+/* ========= Buttons ========= */
+
+.prompt-actions button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    color: var(--text-muted);
+    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.prompt-actions button:hover {
+    background: rgba(31, 41, 55, 0.9);
+    color: #e5e7eb;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.9);
+}
+
+#send-prompt-btn {
+    background: radial-gradient(circle at top left, #4f46e5, #6366f1);
+    color: #f9fafb;
+    box-shadow: 0 14px 34px rgba(79, 70, 229, 0.75);
+}
+
+#send-prompt-btn:hover {
+    box-shadow: 0 18px 42px rgba(79, 70, 229, 0.9);
+}
+
+#stop-response-btn {
+    font-size: 22px;
+}
+
+#delete-chats-btn {
+    font-size: 20px;
+}
+
+#cancel-file-btn {
+    font-size: 18px;
+}
+
+/* ========= Disclaimer ========= */
+
+.disclaimer-text {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ========= States ========= */
+
+body.bot-responding .prompt-input,
+body.bot-responding .prompt-actions button {
+    opacity: 0.85;
+}
+
+body.bot-responding #send-prompt-btn {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* ========= Responsive ========= */
+
+@media (max-width: 1024px) {
+    .container {
+        margin-left: calc(var(--sidebar-width) + 18px);
+        padding-inline: 14px;
+    }
+
+    .prompt-container {
+        width: min(900px, 100% - 26px);
+    }
+
+    .suggestions {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding-top: 64px;
+    }
+
+    .sidebar-toggle {
+        display: flex;
+    }
+
+    .sidebar {
+        left: -260px;
+        width: var(--sidebar-expanded);
+        border-radius: 0 16px 16px 0;
+    }
+
+    .sidebar.open {
+        left: 0;
+    }
+
+    .container {
+        margin-left: 0;
+        padding-inline: 14px;
+        padding-bottom: 120px;
+    }
+
+    .app-header {
+        margin-top: 0;
+        margin-bottom: 18px;
+    }
+
+    .heading {
+        font-size: 24px;
+    }
+
+    .sub-heading {
+        font-size: 14px;
+    }
+
+    .prompt-container {
+        width: calc(100% - 20px);
+        bottom: 12px;
+    }
+
+    .prompt-wrapper {
+        padding-inline: 10px;
+    }
+
+    .suggestions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .prompt-actions {
+        gap: 4px;
+    }
+
+    .prompt-actions button {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+    }
+
+    .file-upload-wrapper {
+        padding-inline: 4px;
+    }
+
+    .file-preview {
+        width: 22px;
+        height: 22px;
+    }
+}

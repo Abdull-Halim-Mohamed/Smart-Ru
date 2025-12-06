@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Rashd - AI Assistant</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Sidebar toggle button -->
+    <button id="sidebar-toggle" class="sidebar-toggle material-symbols-rounded" aria-label="Toggle sidebar"
+        title="Toggle sidebar">
+        menu
+    </button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <ul class="sidebar-items">
+            <li class="sidebar-item" data-option="new-chat">
+                <span class="material-symbols-rounded">add</span>
+                <span class="label">New Chat</span>
+            </li>
+            <li class="sidebar-item" data-option="search-history">
+                <span class="material-symbols-rounded">history</span>
+                <span class="label">Search History</span>
+            </li>
+            <li class="sidebar-item" data-option="documents">
+                <span class="material-symbols-rounded">description</span>
+                <span class="label">Documents</span>
+            </li>
+            <li class="sidebar-item" data-option="ideas">
+                <span class="material-symbols-rounded">lightbulb</span>
+                <span class="label">Ideas</span>
+            </li>
+            <li class="sidebar-item" data-option="settings">
+                <span class="material-symbols-rounded">settings</span>
+                <span class="label">Settings</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container" id="content" role="main">
+        <header class="app-header">
+            <h4 class="app-brand">Smart Rashd</h4>
+            <h1 class="heading">Welcome to Smart Rashd</h1>
+            <h2 class="sub-heading">How can I help you today?</h2>
+        </header>
+
+        <!-- suggestion list -->
+        <ul class="suggestions">
+            <li class="suggestions-item">
+                <h4 class="item-heading">Racket sport</h4>
+                <p class="text">
+                    What is Badminton all about and how is the game played?
+                </p>
+                <span class="material-symbols-rounded">draw</span>
+            </li>
+            <li class="suggestions-item">
+                <h4 class="item-heading">Career Guide</h4>
+                <p class="text">
+                    How can I level up my web development expertise in 2025?
+                </p>
+                <span class="material-symbols-rounded">lightbulb</span>
+            </li>
+            <li class="suggestions-item">
+                <h4 class="item-heading">Brainstormer</h4>
+                <p class="text">
+                    Play chess with a language model. Make your first move.
+                </p>
+                <span class="material-symbols-rounded">code_blocks</span>
+            </li>
+            <li class="suggestions-item">
+                <h4 class="item-heading">Coding partner</h4>
+                <p class="text">
+                    Create a React JS component for the simple todo list app.
+                </p>
+                <span class="material-symbols-rounded">code_blocks</span>
+            </li>
+            <li class="suggestions-item">
+                <h4 class="item-heading">Study IQ</h4>
+                <p class="text">
+                    What is LLB and what aspects of Indian Laws does it include?
+                </p>
+                <span class="material-symbols-rounded">code_blocks</span>
+            </li>
+            <li class="suggestions-item">
+                <h4 class="item-heading">Writing editor</h4>
+                <p class="text">
+                    Get clear, constructive feedback, from grammar to structure
+                </p>
+                <span class="material-symbols-rounded">draw</span>
+            </li>
+        </ul>
+
+        <!-- Chats container -->
+        <div class="chats-container"></div>
+
+        <div class="prompt-container">
+            <div class="prompt-wrapper">
+                <form action="#" class="prompt-form">
+                    <input type="text" placeholder="Ask Smart Rashd anything..."
+                        class="prompt-input" aria-label="Type your question for Smart Rashd" required />
+                    <div class="prompt-actions">
+                        <!-- File upload wrapper -->
+                        <div class="file-upload-wrapper">
+                            <!-- Base64-encoded placeholder image instead of external src -->
+                            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAusB9Y9vywgAAAAASUVORK5CYII="
+                                alt="File preview" class="file-preview" />
+                            <input type="file" accept="image/*, .pdf, .txt, .csv" id="file-input" hidden />
+                            <button type="button" class="file-icon material-symbols-rounded"
+                                aria-label="View attached file" title="View attached file">
+                                description
+                            </button>
+                            <button id="add-file-btn" type="button" class="material-symbols-rounded"
+                                aria-label="Attach a file" title="Attach a file">
+                                attach_file
+                            </button>
+                            <button id="cancel-file-btn" type="button" class="material-symbols-rounded"
+                                aria-label="Remove attached file" title="Remove attached file">
+                                close
+                            </button>
+                        </div>
+
+                        <button type="button" id="stop-response-btn" class="material-symbols-rounded"
+                            aria-label="Stop response" title="Stop response">
+                            stop_circle
+                        </button>
+                        <button id="send-prompt-btn" class="material-symbols-rounded" aria-label="Send message"
+                            title="Send message">
+                            arrow_upward
+                        </button>
+                        <button id="theme-toggle-btn" class="material-symbols-rounded" aria-label="Toggle theme"
+                            title="Toggle theme">
+                            light_mode
+                        </button>
+                        <button id="delete-chats-btn" class="material-symbols-rounded"
+                            aria-label="Delete all chats" title="Delete all chats">
+                            delete
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+            <p class="disclaimer-text">
+                Smart Rashd can make mistakes, so double-check important information
+            </p>
+        </div>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
